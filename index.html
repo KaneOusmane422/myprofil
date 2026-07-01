@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ousmane Kane — Développeur Web Full Stack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #150E24;
+    --bg-panel: #1E1638;
+    --bg-panel-2: #241C42;
+    --ink: #F5F1FF;
+    --ink-dim: #A79CC7;
+    --ink-faint: #776C99;
+    --accent: #F4B740;
+    --accent-ink: #241705;
+    --violet: #8B7CF6;
+    --teal: #6FE3D0;
+    --line: rgba(139,124,246,0.22);
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+  }
+  a{ color:inherit; text-decoration:none; }
+  ::selection{ background:var(--violet); color:#fff; }
+
+  .noise{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:radial-gradient(circle at 15% 10%, rgba(139,124,246,0.14), transparent 45%),
+                      radial-gradient(circle at 85% 30%, rgba(244,183,64,0.09), transparent 40%),
+                      radial-gradient(circle at 50% 90%, rgba(111,227,208,0.08), transparent 45%);
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky; top:0; z-index:60;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px clamp(20px,5vw,64px);
+    background:rgba(21,14,36,0.78);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .logo{
+    font-family:'Sora', sans-serif;
+    font-weight:700;
+    font-size:16px;
+    letter-spacing:.02em;
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo-mark{
+    width:30px; height:30px;
+    border-radius:8px;
+    background:linear-gradient(135deg, var(--violet), var(--accent));
+    display:flex; align-items:center; justify-content:center;
+    font-size:12px; font-weight:800; color:#181022;
+  }
+  nav{ display:flex; gap:30px; }
+  nav a{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:.04em;
+    color:var(--ink-dim);
+    text-transform:uppercase;
+    transition:color .2s ease;
+  }
+  nav a:hover{ color:var(--accent); }
+  @media (max-width:760px){ nav{ display:none; } }
+  .header-cta{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--bg);
+    background:var(--accent);
+    padding:10px 18px;
+    border-radius:999px;
+    font-weight:600;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; z-index:1;
+    display:grid;
+    grid-template-columns:1.05fr 1fr;
+    gap:40px;
+    align-items:center;
+    min-height:92vh;
+    padding:72px clamp(20px,5vw,64px) 40px;
+  }
+  @media (max-width:920px){
+    .hero{ grid-template-columns:1fr; min-height:auto; padding-top:56px; }
+  }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:24px;
+  }
+  .eyebrow::before{ content:''; width:24px; height:1px; background:var(--accent); }
+
+  h1{
+    font-family:'Sora', sans-serif;
+    font-weight:800;
+    font-size:clamp(40px,6.4vw,74px);
+    line-height:1.02;
+    letter-spacing:-0.01em;
+  }
+  .role{
+    font-family:'Sora', sans-serif;
+    font-weight:600;
+    font-size:clamp(16px,2vw,21px);
+    color:var(--violet);
+    margin-top:18px;
+  }
+  .lede{
+    margin-top:20px;
+    color:var(--ink-dim);
+    max-width:52ch;
+    font-size:16px;
+  }
+  .hero-actions{
+    display:flex; flex-wrap:wrap; gap:14px;
+    margin-top:36px;
+  }
+  .btn{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    padding:14px 24px;
+    border-radius:10px;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform .18s ease, background .18s ease, border-color .18s ease;
+  }
+  .btn-solid{ background:var(--accent); color:var(--accent-ink); font-weight:600; }
+  .btn-solid:hover{ transform:translateY(-2px); }
+  .btn-outline{ border:1px solid var(--line); color:var(--ink); }
+  .btn-outline:hover{ border-color:var(--violet); background:rgba(139,124,246,0.08); transform:translateY(-2px); }
+
+  .tag-row{
+    display:flex; flex-wrap:wrap; gap:10px;
+    margin-top:34px;
+  }
+  .tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:.03em;
+    color:var(--ink-dim);
+    border:1px solid var(--line);
+    padding:7px 13px;
+    border-radius:999px;
+  }
+
+  /* ---------- 3d stack ---------- */
+  .stack-wrap{ position:relative; }
+  #stack3d{
+    width:100%;
+    height:460px;
+    cursor:grab;
+    touch-action:none;
+  }
+  #stack3d:active{ cursor:grabbing; }
+  @media (max-width:920px){ #stack3d{ height:360px; } }
+  .stack-hint{
+    text-align:center;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--ink-faint);
+    letter-spacing:.06em;
+    margin-top:6px;
+  }
+
+  /* ---------- sections ---------- */
+  section{ position:relative; z-index:1; padding:110px clamp(20px,5vw,64px); }
+  .section-tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--accent); margin-bottom:16px;
+  }
+  .section-title{
+    font-family:'Sora', sans-serif;
+    font-weight:700;
+    font-size:clamp(28px,4vw,42px);
+    letter-spacing:-0.01em;
+    max-width:18ch;
+  }
+  .section-head{ margin-bottom:56px; }
+  .section-sub{ margin-top:16px; color:var(--ink-dim); max-width:56ch; font-size:15.5px; }
+
+  /* --- about --- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    gap:60px;
+  }
+  @media (max-width:820px){ .about-grid{ grid-template-columns:1fr; } }
+  .about-text p{ color:var(--ink-dim); font-size:16px; max-width:56ch; margin-bottom:16px; }
+  .qualities{ display:flex; flex-wrap:wrap; gap:10px; margin-top:8px; }
+  .quality-pill{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    padding:9px 14px;
+    border-radius:999px;
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    color:var(--ink-dim);
+  }
+  .lang-box{
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:26px;
+    margin-top:22px;
+  }
+  .lang-row{ display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  .lang-row:last-child{ border-bottom:none; }
+  .lang-level{ font-family:'JetBrains Mono', monospace; color:var(--teal); font-size:12px; }
+
+  /* --- skills --- */
+  .skill-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px,1fr));
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:16px;
+    overflow:hidden;
+  }
+  .skill-card{ background:var(--bg-panel); padding:30px 26px; }
+  .skill-cat{
+    font-family:'Sora', sans-serif;
+    font-weight:600; font-size:15px;
+    margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .skill-cat::before{ content:''; width:8px; height:8px; border-radius:50%; background:var(--violet); }
+  .skill-tags{ display:flex; flex-wrap:wrap; gap:8px; }
+  .skill-tag{
+    font-size:13px;
+    padding:7px 12px;
+    border-radius:8px;
+    background:var(--bg-panel-2);
+    color:var(--ink-dim);
+  }
+  .skill-note{
+    margin-top:18px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px;
+    color:var(--ink-faint);
+  }
+
+  /* --- projects --- */
+  .project-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(320px,1fr));
+    gap:26px;
+  }
+  .project-card{
+    border:1px solid var(--line);
+    border-radius:16px;
+    overflow:hidden;
+    background:var(--bg-panel);
+    transition:transform .25s ease, border-color .25s ease;
+    display:flex; flex-direction:column;
+  }
+  .project-card:hover{ transform:translateY(-4px); border-color:var(--violet); }
+  .browser-bar{
+    display:flex; align-items:center; gap:10px;
+    padding:12px 14px;
+    background:var(--bg-panel-2);
+    border-bottom:1px solid var(--line);
+  }
+  .browser-dots{ display:flex; gap:6px; }
+  .browser-dots span{ width:8px; height:8px; border-radius:50%; background:var(--ink-faint); opacity:.5; }
+  .browser-url{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px; color:var(--ink-dim);
+    background:var(--bg);
+    border-radius:6px;
+    padding:5px 10px;
+    flex:1;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .project-visual{
+    height:130px;
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .project-visual svg{ width:44px; height:44px; position:relative; z-index:1; }
+  .project-visual::after{
+    content:'';
+    position:absolute; inset:0;
+    background-image:radial-gradient(circle at 30% 20%, rgba(255,255,255,0.16), transparent 55%);
+  }
+  .project-body{ padding:22px 24px 26px; display:flex; flex-direction:column; gap:12px; flex:1; }
+  .project-title{ font-family:'Sora', sans-serif; font-weight:700; font-size:18px; }
+  .project-desc{ color:var(--ink-dim); font-size:14px; flex:1; }
+  .project-tags{ display:flex; flex-wrap:wrap; gap:8px; }
+  .project-tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px; letter-spacing:.03em;
+    color:var(--ink-dim);
+    border:1px solid var(--line);
+    padding:5px 10px; border-radius:999px;
+  }
+  .project-link{
+    margin-top:4px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px; font-weight:600;
+    color:var(--accent);
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  .project-link::after{ content:'→'; transition:transform .2s ease; }
+  .project-card:hover .project-link::after{ transform:translateX(4px); }
+
+  /* --- experience timeline --- */
+  .timeline{ position:relative; padding-left:36px; }
+  .timeline::before{
+    content:''; position:absolute; left:6px; top:6px; bottom:6px; width:1px;
+    background:var(--line);
+  }
+  .tl-item{ position:relative; padding-bottom:56px; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-dot{
+    position:absolute; left:-36px; top:4px;
+    width:13px; height:13px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--accent);
+  }
+  .tl-date{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px; color:var(--accent); letter-spacing:.04em;
+    margin-bottom:10px;
+  }
+  .tl-role{ font-family:'Sora', sans-serif; font-weight:700; font-size:21px; }
+  .tl-org{ color:var(--violet); font-size:14px; margin-top:4px; font-family:'JetBrains Mono', monospace; }
+  .tl-list{ margin-top:16px; color:var(--ink-dim); font-size:14.5px; max-width:64ch; }
+  .tl-list li{ margin-bottom:8px; list-style:none; padding-left:18px; position:relative; }
+  .tl-list li::before{ content:'—'; position:absolute; left:0; color:var(--ink-faint); }
+
+  /* --- formation / certs --- */
+  .fc-grid{ display:grid; grid-template-columns:1fr 1fr; gap:50px; }
+  @media (max-width:820px){ .fc-grid{ grid-template-columns:1fr; } }
+  .fc-block h3{
+    font-family:'Sora', sans-serif; font-size:19px; font-weight:600; margin-bottom:26px;
+    color:var(--ink);
+  }
+  .fc-card{
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:20px 22px;
+    margin-bottom:14px;
+  }
+  .fc-title{ font-family:'Sora', sans-serif; font-weight:600; font-size:15.5px; }
+  .fc-org{ color:var(--ink-dim); font-size:13.5px; margin-top:6px; }
+  .fc-date{ font-family:'JetBrains Mono', monospace; font-size:11.5px; color:var(--teal); margin-top:10px; display:inline-block; }
+
+  /* --- contact --- */
+  .contact-panel{
+    position:relative;
+    background:linear-gradient(135deg, var(--bg-panel), var(--bg-panel-2));
+    border:1px solid var(--line);
+    border-radius:24px;
+    padding:clamp(40px,6vw,80px);
+    text-align:center;
+    overflow:hidden;
+  }
+  .contact-panel::before{
+    content:'';
+    position:absolute; inset:0;
+    background:radial-gradient(circle at 80% 20%, rgba(244,183,64,0.12), transparent 45%);
+  }
+  .contact-title{
+    position:relative;
+    font-family:'Sora', sans-serif; font-weight:800;
+    font-size:clamp(28px,4.5vw,46px);
+    max-width:20ch; margin:0 auto 18px;
+  }
+  .contact-sub{ position:relative; color:var(--ink-dim); max-width:50ch; margin:0 auto 40px; }
+  .contact-links{ position:relative; display:flex; flex-wrap:wrap; gap:16px; justify-content:center; }
+  .contact-card{
+    display:flex; flex-direction:column; gap:6px;
+    padding:20px 26px; border-radius:12px;
+    border:1px solid var(--line);
+    min-width:220px; text-align:left;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .contact-card:hover{ border-color:var(--accent); transform:translateY(-3px); }
+  .contact-card .label{ font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); }
+  .contact-card .value{ font-family:'Sora', sans-serif; font-weight:600; font-size:15px; }
+
+  footer{
+    position:relative; z-index:1;
+    padding:32px clamp(20px,5vw,64px);
+    display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between;
+    border-top:1px solid var(--line);
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px; color:var(--ink-faint); letter-spacing:.04em;
+  }
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+
+<header>
+  <div class="logo"><span class="logo-mark">OK</span> Ousmane Kane</div>
+  <nav>
+    <a href="#about">À propos</a>
+    <a href="#skills">Compétences</a>
+    <a href="#projects">Projets</a>
+    <a href="#experience">Expérience</a>
+    <a href="#formation">Formation</a>
+  </nav>
+  <a class="header-cta" href="#contact">Contact</a>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">Développeur Web Full Stack</div>
+    <h1>Ousmane Kane</h1>
+    <div class="role">WordPress · PHP · Créateur de sites professionnels</div>
+    <p class="lede">Je conçois, développe et forme sur des sites web modernes, rapides et bien référencés — du premier croquis à la mise en ligne, jusqu'à l'autonomie des équipes qui les font vivre.</p>
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="#skills">Voir mes compétences</a>
+      <a class="btn btn-outline" href="#contact">Me contacter</a>
+    </div>
+    <div class="tag-row">
+      <span class="tag">HTML5</span>
+      <span class="tag">CSS3</span>
+      <span class="tag">JavaScript</span>
+      <span class="tag">PHP</span>
+      <span class="tag">WordPress</span>
+    </div>
+  </div>
+
+  <div class="stack-wrap">
+    <div id="stack3d"></div>
+    <div class="stack-hint">◈ GLISSEZ POUR EXPLORER LA PILE TECHNIQUE</div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-head">
+    <div class="section-tag">À propos</div>
+    <h2 class="section-title">Construire des sites qui durent, former ceux qui les font vivre</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Basé à Thiès, au Sénégal, j'accompagne des clients et des apprenants sur la création de sites WordPress et PHP : conception d'interfaces responsives, personnalisation de thèmes, optimisation SEO et performance, puis maintenance dans la durée.</p>
+      <p>En parallèle de mes projets freelance, je forme des apprenants aux technologies HTML, CSS, JavaScript, PHP et WordPress, avec le souci de les rendre autonomes sur leurs propres projets.</p>
+      <div class="qualities">
+        <span class="quality-pill">Sens de l'organisation</span>
+        <span class="quality-pill">Esprit d'analyse</span>
+        <span class="quality-pill">Curiosité technologique</span>
+        <span class="quality-pill">Rigueur</span>
+        <span class="quality-pill">Autonomie</span>
+        <span class="quality-pill">Esprit d'équipe</span>
+        <span class="quality-pill">Bon relationnel</span>
+        <span class="quality-pill">Capacité d'adaptation</span>
+        <span class="quality-pill">Apprentissage rapide</span>
+        <span class="quality-pill">Gestion des priorités</span>
+      </div>
+    </div>
+    <div class="lang-box">
+      <div class="lang-row"><span>Français</span><span class="lang-level">COURANT</span></div>
+      <div class="lang-row"><span>Anglais</span><span class="lang-level">INTERMÉDIAIRE</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-head">
+    <div class="section-tag">Compétences</div>
+    <h2 class="section-title">Une pile complète, du code au design</h2>
+    <p class="section-sub">Développement web, outils, design graphique et référencement : tout ce qu'il faut pour livrer un site de bout en bout.</p>
+  </div>
+  <div class="skill-grid">
+    <div class="skill-card">
+      <div class="skill-cat">Développement web</div>
+      <div class="skill-tags">
+        <span class="skill-tag">HTML5</span>
+        <span class="skill-tag">CSS3</span>
+        <span class="skill-tag">PHP</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">WordPress</span>
+      </div>
+      <div class="skill-note">// JavaScript — niveau intermédiaire</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Outils de développement</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Visual Studio Code</span>
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">GitHub</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Design &amp; création graphique</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Canva Pro</span>
+        <span class="skill-tag">Adobe Photoshop</span>
+        <span class="skill-tag">Adobe Illustrator</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">SEO &amp; optimisation</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Yoast SEO</span>
+        <span class="skill-tag">Google Search Console</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Bureautique</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Microsoft Word</span>
+        <span class="skill-tag">Microsoft Excel</span>
+        <span class="skill-tag">Microsoft PowerPoint</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-head">
+    <div class="section-tag">Projets réalisés</div>
+    <h2 class="section-title">Des sites en ligne, du B2B à l'e-commerce</h2>
+    <p class="section-sub">Une sélection de sites WordPress conçus, développés ou intégrés pour des clients — vitrines, boutiques en ligne et sites institutionnels.</p>
+  </div>
+  <div class="project-grid">
+
+    <a class="project-card" href="https://www.universmatos.com/" target="_blank" rel="noopener">
+      <div class="browser-bar">
+        <div class="browser-dots"><span></span><span></span><span></span></div>
+        <div class="browser-url">universmatos.com</div>
+      </div>
+      <div class="project-visual" style="background:linear-gradient(135deg,#2b3a4a,#4a6178);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F5F1FF" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Universmatos</div>
+        <div class="project-desc">Site vitrine B2B pour un fournisseur d'équipements industriels en Afrique de l'Ouest — catalogue, présentation des services et demande de devis en ligne.</div>
+        <div class="project-tags">
+          <span class="project-tag">WordPress</span>
+          <span class="project-tag">Elementor</span>
+          <span class="project-tag">Site B2B</span>
+        </div>
+        <span class="project-link">Visiter le site</span>
+      </div>
+    </a>
+
+    <a class="project-card" href="https://infostore-multimedia.com/" target="_blank" rel="noopener">
+      <div class="browser-bar">
+        <div class="browser-dots"><span></span><span></span><span></span></div>
+        <div class="browser-url">infostore-multimedia.com</div>
+      </div>
+      <div class="project-visual" style="background:linear-gradient(135deg,#241C42,#8B7CF6);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F5F1FF" stroke-width="1.6"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M2 20h20M9 20l1-4h4l1 4"/></svg>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Infostore Multimédia</div>
+        <div class="project-desc">Boutique en ligne de matériel électronique et multimédia — catalogue produits par catégories, fiches produits et parcours d'achat.</div>
+        <div class="project-tags">
+          <span class="project-tag">WordPress</span>
+          <span class="project-tag">E-commerce</span>
+          <span class="project-tag">WooCommerce</span>
+        </div>
+        <span class="project-link">Visiter le site</span>
+      </div>
+    </a>
+
+    <a class="project-card" href="https://www.xelcomecommerce.com/" target="_blank" rel="noopener">
+      <div class="browser-bar">
+        <div class="browser-dots"><span></span><span></span><span></span></div>
+        <div class="browser-url">xelcomecommerce.com</div>
+      </div>
+      <div class="project-visual" style="background:linear-gradient(135deg,#3a2a1a,#F4B740);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#241705" stroke-width="1.6"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Xelcome Commerce</div>
+        <div class="project-desc">Boutique e-commerce de babouches, mocassins et accessoires en cuir artisanal — collections, fiches produits et tunnel d'achat complet.</div>
+        <div class="project-tags">
+          <span class="project-tag">WordPress</span>
+          <span class="project-tag">WooCommerce</span>
+          <span class="project-tag">E-commerce</span>
+        </div>
+        <span class="project-link">Visiter le site</span>
+      </div>
+    </a>
+
+    <a class="project-card" href="https://www.saintlouisdusenegal.com/restaurants/" target="_blank" rel="noopener">
+      <div class="browser-bar">
+        <div class="browser-dots"><span></span><span></span><span></span></div>
+        <div class="browser-url">saintlouisdusenegal.com/restaurants</div>
+      </div>
+      <div class="project-visual" style="background:linear-gradient(135deg,#3a241a,#E8862E);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F5F1FF" stroke-width="1.6"><path d="M3 2v7a3 3 0 0 0 3 3v10M6 2v7M9 2v7M18 2c-2 2-2 6-2 6a3 3 0 0 0 3 3v11"/></svg>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Saint-Louis du Sénégal — Restaurants</div>
+        <div class="project-desc">Page de sélection de restaurants pour un guide touristique de Saint-Louis, avec fiches établissements, coordonnées et localisation sur carte.</div>
+        <div class="project-tags">
+          <span class="project-tag">WordPress</span>
+          <span class="project-tag">Tourisme</span>
+          <span class="project-tag">Intégration de contenu</span>
+        </div>
+        <span class="project-link">Visiter le site</span>
+      </div>
+    </a>
+
+    <a class="project-card" href="https://asso.graie.org/" target="_blank" rel="noopener">
+      <div class="browser-bar">
+        <div class="browser-dots"><span></span><span></span><span></span></div>
+        <div class="browser-url">asso.graie.org</div>
+      </div>
+      <div class="project-visual" style="background:linear-gradient(135deg,#0f2b3a,#0088ff);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F5F1FF" stroke-width="1.6"><path d="M12 2s7 7.5 7 12.5a7 7 0 0 1-14 0C5 9.5 12 2 12 2Z"/></svg>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Graie — Pôle Eau et Territoires</div>
+        <div class="project-desc">Site institutionnel d'un réseau de professionnels de l'eau réunissant collectivités, bureaux d'études et scientifiques autour de la gestion de l'eau.</div>
+        <div class="project-tags">
+          <span class="project-tag">WordPress</span>
+          <span class="project-tag">Site institutionnel</span>
+        </div>
+        <span class="project-link">Visiter le site</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-head">
+    <div class="section-tag">Expérience professionnelle</div>
+    <h2 class="section-title">Terrain, freelance et formation</h2>
+  </div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2025 — AUJOURD'HUI</div>
+      <div class="tl-role">Développeur Web Freelance &amp; Formateur en Développement Web</div>
+      <div class="tl-org">Freelance · Solution Tech</div>
+      <ul class="tl-list">
+        <li>Conception de sites vitrines et e-commerce sous WordPress et PHP, avec interfaces responsives en HTML5, CSS3 et JavaScript.</li>
+        <li>Personnalisation de thèmes et développement de fonctionnalités spécifiques.</li>
+        <li>Optimisation des performances, de la sécurité et du référencement naturel (SEO).</li>
+        <li>Maintenance, mises à jour et suivi technique des projets clients.</li>
+        <li>Formation d'apprenants aux technologies HTML, CSS, JavaScript, PHP et WordPress, avec supports pédagogiques et suivi jusqu'à l'autonomie.</li>
+      </ul>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">MAI 2023 — JANVIER 2024</div>
+      <div class="tl-role">Développeur WordPress</div>
+      <div class="tl-org">Bakali · Thiès, Sénégal</div>
+      <ul class="tl-list">
+        <li>Conception de sites vitrines, institutionnels et blogs sous WordPress selon les besoins clients.</li>
+        <li>Installation et personnalisation de thèmes et d'extensions (formulaires, sécurité, cache, SEO).</li>
+        <li>Optimisation du référencement naturel et de la vitesse de chargement des sites.</li>
+        <li>Tests de compatibilité multi-navigateurs et multi-appareils pour un rendu responsive.</li>
+        <li>Maintenance corrective et évolutive, sauvegarde et sécurisation des sites.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="formation">
+  <div class="section-head">
+    <div class="section-tag">Formation &amp; certifications</div>
+    <h2 class="section-title">Parcours académique</h2>
+  </div>
+  <div class="fc-grid">
+    <div class="fc-block">
+      <h3>Formation</h3>
+      <div class="fc-card">
+        <div class="fc-title">Licence en Développement Web</div>
+        <div class="fc-org">Université Numérique du Sénégal (UNS)</div>
+        <span class="fc-date">2025 – 2026</span>
+      </div>
+      <div class="fc-card">
+        <div class="fc-title">Formation Professionnelle en Création de Sites Web</div>
+        <div class="fc-org">Institut Supérieur d'Enseignement Professionnel (ISEP), Thiès</div>
+        <span class="fc-date">2025 – 2026</span>
+      </div>
+      <div class="fc-card">
+        <div class="fc-title">Baccalauréat</div>
+        <div class="fc-org">Lycée, Cours Privés les Leaders du Sénégal</div>
+        <span class="fc-date">2021 – 2022</span>
+      </div>
+    </div>
+    <div class="fc-block">
+      <h3>Certifications</h3>
+      <div class="fc-card">
+        <div class="fc-title">Certification en Intelligence Artificielle</div>
+        <div class="fc-org">Force-N</div>
+        <span class="fc-date">2025</span>
+      </div>
+      <div class="fc-card">
+        <div class="fc-title">Certification Informatique &amp; Internet</div>
+        <div class="fc-org">Force-N</div>
+        <span class="fc-date">2024</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-panel">
+    <h2 class="contact-title">Un site à créer, à optimiser ou à faire évoluer ?</h2>
+    <p class="contact-sub">Disponible pour vos projets WordPress, PHP ou vos besoins en formation au développement web.</p>
+    <div class="contact-links">
+      <a class="contact-card" href="mailto:okane2858@gmaill.com">
+        <span class="label">E-mail</span>
+        <span class="value">okane2858@gmaill.com</span>
+      </a>
+      <a class="contact-card" href="tel:+221764903155">
+        <span class="label">Téléphone</span>
+        <span class="value">+221 76 490 31 55</span>
+      </a>
+      <a class="contact-card" href="https://kaneousmane422.github.io" target="_blank" rel="noopener">
+        <span class="label">Portfolio</span>
+        <span class="value">kaneousmane422.github.io</span>
+      </a>
+      <div class="contact-card">
+        <span class="label">Localisation</span>
+        <span class="value">Thiès / Mbour, Sénégal</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>Ousmane Kane — Développeur Web Full Stack</div>
+  <div>Thiès, Sénégal</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  var container = document.getElementById('stack3d');
+  if(!container || !window.THREE) return;
+
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(42, container.clientWidth/container.clientHeight, 0.1, 100);
+  camera.position.set(0, 1.3, 6.6);
+  camera.lookAt(0,0,0);
+
+  var renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+  renderer.setSize(container.clientWidth, container.clientHeight);
+  container.appendChild(renderer.domElement);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+  var dLight = new THREE.DirectionalLight(0xffffff, 0.9);
+  dLight.position.set(3,5,4);
+  scene.add(dLight);
+  var pLight = new THREE.PointLight(0x8b7cf6, 1.1, 20);
+  pLight.position.set(-3,-1.5,3);
+  scene.add(pLight);
+  var pLight2 = new THREE.PointLight(0xf4b740, 0.7, 20);
+  pLight2.position.set(3,2,2);
+  scene.add(pLight2);
+
+  // particle backdrop
+  var particleGeo = new THREE.BufferGeometry();
+  var particleCount = 90;
+  var positions = new Float32Array(particleCount*3);
+  for(var i=0;i<particleCount;i++){
+    var r = 4.4 + Math.random()*1.8;
+    var theta = Math.random()*Math.PI*2;
+    var phi = Math.acos((Math.random()*2)-1);
+    positions[i*3] = r*Math.sin(phi)*Math.cos(theta);
+    positions[i*3+1] = r*Math.sin(phi)*Math.sin(theta)*0.6;
+    positions[i*3+2] = r*Math.cos(phi)*0.6 - 2;
+  }
+  particleGeo.setAttribute('position', new THREE.BufferAttribute(positions,3));
+  var particleMat = new THREE.PointsMaterial({ color:0x8b7cf6, size:0.035, transparent:true, opacity:0.5 });
+  var particles = new THREE.Points(particleGeo, particleMat);
+  scene.add(particles);
+
+  function makeLabel(text, bg, fg){
+    var c = document.createElement('canvas');
+    c.width = 512; c.height = 320;
+    var ctx = c.getContext('2d');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0,0,c.width,c.height);
+    ctx.fillStyle = fg;
+    ctx.font = '700 76px Sora, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, c.width/2, c.height/2);
+    var tex = new THREE.CanvasTexture(c);
+    tex.needsUpdate = true;
+    return tex;
+  }
+
+  var layers = [
+    { name:'HTML5', color:0xF4795B, bg:'#2a1710' },
+    { name:'CSS3', color:0x6C8CFF, bg:'#141a33' },
+    { name:'JavaScript', color:0xF4D35E, bg:'#2b2510' },
+    { name:'PHP', color:0xB79CFF, bg:'#221a33' },
+    { name:'WordPress', color:0x6FE3D0, bg:'#0f2b28' }
+  ];
+
+  var group = new THREE.Group();
+  var panelW = 2.7, panelD = 1.7, panelT = 0.22, gap = 0.52;
+  var startY = -((layers.length-1)*gap)/2;
+
+  layers.forEach(function(layer, idx){
+    var geo = new THREE.BoxGeometry(panelW, panelT, panelD);
+    var isTop = idx === layers.length-1;
+    var mat = new THREE.MeshStandardMaterial({
+      color: layer.color,
+      transparent:true,
+      opacity: isTop ? 0.95 : 0.82,
+      roughness:0.35,
+      metalness:0.15,
+      emissive: layer.color,
+      emissiveIntensity: isTop ? 0.22 : 0.08
+    });
+    var mesh = new THREE.Mesh(geo, mat);
+    mesh.position.y = startY + idx*gap;
+
+    var edges = new THREE.EdgesGeometry(geo);
+    var line = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color:0xffffff, transparent:true, opacity:0.18 }));
+    mesh.add(line);
+
+    var labelTex = makeLabel(layer.name, layer.bg, '#F5F1FF');
+    var labelMat = new THREE.MeshBasicMaterial({ map:labelTex, transparent:true });
+    var labelGeo = new THREE.PlaneGeometry(panelW*0.86, panelD*0.86);
+    var labelMesh = new THREE.Mesh(labelGeo, labelMat);
+    labelMesh.rotation.x = -Math.PI/2;
+    labelMesh.position.y = panelT/2 + 0.005;
+    mesh.add(labelMesh);
+
+    group.add(mesh);
+  });
+
+  group.rotation.x = -0.28;
+  group.rotation.y = 0.55;
+  scene.add(group);
+
+  function onResize(){
+    var w = container.clientWidth, h = container.clientHeight;
+    camera.aspect = w/h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w,h);
+  }
+  window.addEventListener('resize', onResize);
+
+  var dragging = false, lastX = 0, lastY = 0, idleTimer = null, autoRotate = true;
+  var targetRotY = group.rotation.y, targetRotX = group.rotation.x;
+
+  function pointerDown(x,y){
+    dragging = true; autoRotate = false;
+    lastX = x; lastY = y;
+    clearTimeout(idleTimer);
+  }
+  function pointerMove(x,y){
+    if(!dragging) return;
+    var dx = x - lastX, dy = y - lastY;
+    lastX = x; lastY = y;
+    targetRotY += dx*0.006;
+    targetRotX += dy*0.006;
+    targetRotX = Math.max(-0.85, Math.min(0.85, targetRotX));
+  }
+  function pointerUp(){
+    dragging = false;
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(function(){ autoRotate = true; }, 1600);
+  }
+
+  container.addEventListener('pointerdown', function(e){ pointerDown(e.clientX, e.clientY); container.setPointerCapture(e.pointerId); });
+  container.addEventListener('pointermove', function(e){ pointerMove(e.clientX, e.clientY); });
+  container.addEventListener('pointerup', pointerUp);
+  container.addEventListener('pointerleave', function(){ if(dragging) pointerUp(); });
+
+  function animate(){
+    requestAnimationFrame(animate);
+    if(autoRotate && !reducedMotion){
+      targetRotY += 0.0022;
+    }
+    group.rotation.y += (targetRotY - group.rotation.y) * 0.12;
+    group.rotation.x += (targetRotX - group.rotation.x) * 0.12;
+    particles.rotation.y += reducedMotion ? 0 : 0.0006;
+    renderer.render(scene, camera);
+  }
+  animate();
+  onResize();
+})();
+</script>
+</body>
+</html>
